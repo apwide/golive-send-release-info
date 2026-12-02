@@ -38391,6 +38391,7 @@ function setupGolive({ goliveUrl, ...authConfig }) {
     baseUrl: goliveUrl || "https://golive.apwide.net/api",
     headers: {
       ...client.getConfig().headers || {},
+      "User-Agent": "Golive Github Action",
       ...dist_auth(authConfig)
     }
   });

@@ -28,7 +28,7 @@
     "typescript-eslint": "8.72.1"
   },
   "dependencies": {
-    "@apwide/golive-github-actions": "2.10.0"
+    "@apwide/golive-github-actions": "2.11.0"
   },
   "overrides": {
     "undici": "6.29.1",

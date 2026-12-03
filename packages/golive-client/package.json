@@ -1,0 +1,18 @@
+{
+  "name": "@apwide/golive-client",
+  "version": "0.0.0",
+  "description": "Golive REST API client (generated from the OpenAPI spec) with authentication and error handling",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "openapi-ts": "openapi-ts"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0"
+  }
+}

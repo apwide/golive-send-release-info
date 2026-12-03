@@ -1,0 +1,12 @@
+{
+  "name": "@apwide/golive-send-release-info-action",
+  "version": "0.0.0",
+  "description": "GitHub Action entry point: send release info to Golive",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@actions/core": "3.0.1",
+    "@apwide/github-client": "*",
+    "@apwide/golive-client": "*"
+  }
+}

@@ -1,4 +1,5 @@
 import { SendReleaseInfoInput, sendReleaseInfoInput } from './input'
+import { errorMessage } from './errorMessage'
 import { debug, error, info, setFailed, setOutput } from '@actions/core'
 import { GoliveClient } from '@apwide/golive-client'
 import { findIssueKeys, unique } from '@apwide/github-client'
@@ -72,7 +73,7 @@ export async function sendReleaseInfo() {
 
     setOutput('status', 'success')
   } catch (e) {
-    setFailed(e instanceof Error ? e.message : String(e))
+    setFailed(errorMessage(e))
     setOutput('status', 'failed')
   }
 }

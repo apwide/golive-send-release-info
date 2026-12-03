@@ -1,12 +1,19 @@
 {
   "name": "golive-send-release-info",
-  "version": "2.11.0",
-  "description": "",
+  "version": "2.12.0",
+  "description": "GitHub Action: send release information to Apwide Golive",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "clean": "rimraf dist/",
-    "build": "npx ncc build src/index.js -o dist"
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "openapi-ts": "npm run openapi-ts -w @apwide/golive-client",
+    "test": "vitest run"
   },
   "files": [
     "dist"
@@ -14,25 +21,26 @@
   "engines": {
     "node": ">=24"
   },
-  "main": "dist/index.js",
-  "exports": {
-    ".": "./dist/index.js"
-  },
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@vercel/ncc": "0.45.0",
+    "@eslint/js": "9.37.0",
+    "@types/node": "24.19.4",
+    "eslint": "9.37.0",
     "rimraf": "6.1.4",
-    "ts-node": "10.9.2",
+    "tsup": "8.5.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.72.2"
-  },
-  "dependencies": {
-    "@apwide/golive-github-actions": "2.11.0"
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
   },
   "overrides": {
     "undici": "6.29.1",
+    "cross-spawn": "7.1.2",
+    "esbuild": "0.28.2",
     "brace-expansion": "^5.0.12",
-    "minimatch": "^11.0.10"
+    "minimatch": "^11.0.10",
+    "@hey-api/json-schema-ref-parser": {
+      "js-yaml": "4.3.2"
+    }
   }
 }

@@ -21,4 +21,4 @@ jobs:
         with:
           node-version-file: .node-version
       - name: Install deps and build
-        run: npm ci && npm run build
+        run: npm ci && npm run typecheck && npm run lint && npm test && npm run build
